@@ -1,11 +1,12 @@
 **Arachis_cardenasii_Introgression**
 
-This repository stores the code used to develop the Virginia-Type peanut reference genome 'Bailey II' (Cite the NCBI identifier XXX), discover genome-wide markers, and XXX.
+This repository stores the code used to develop the Virginia-Type peanut reference genome 'Bailey II' (Cite the NCBI identifier XXX), discover genome-wide markers, and XXX. 
+
 Cite paper XXX.
 
 ***De Novo* Genome Assembly**
 
-- Data Pre-Processing for Genome Assembly
+- Genome Assembly
 
 - Genome Polishing 
 
@@ -16,8 +17,6 @@ Cite paper XXX.
 - Genome Annotation 
 
 **Marker Discovery**
-
-- Data Pre-Processing for Marker Discover
 
 - Variant Calling Pipeline 
 
