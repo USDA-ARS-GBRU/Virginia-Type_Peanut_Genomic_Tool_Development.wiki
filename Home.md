@@ -6,7 +6,7 @@ Cite paper XXX.
 
 ***De Novo* Genome Assembly**
 
-- Genome Assembly
+- [Genome Assembly](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Assembly)
 
 - Genome Polishing 
 
