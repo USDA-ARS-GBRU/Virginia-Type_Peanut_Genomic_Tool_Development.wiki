@@ -1,6 +1,6 @@
 PacBio Continous Long Read (CLR) Data was used as the input for genome assembly of the Bailey II genome
 
-### Genome Assembly with [CANU ](https://canu.readthedocs.io/en/latest/index.html) version 1.9
+**Genome Assembly with [CANU ](https://canu.readthedocs.io/en/latest/index.html) version 1.9**
 
 `#!/bin/bash`
 
