@@ -12,6 +12,6 @@ Use [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) version
 `module load fastqc/0.11.9 java/1.8.0_121` \
 `for i in {1..96};` \
 `do` \
-`    zcat A_$i\_S$i\_R1_001.fastq.gz | fastqc stdin:A_$i\_S$i\_R1_001` \
-`    zcat A_$i\_S$i\_R2_001.fastq.gz | fastqc stdin:A_$i\_S$i\_R2_001` \
+`zcat A_$i\_S$i\_R1_001.fastq.gz | fastqc stdin:A_$i\_S$i\_R1_001` \
+`zcat A_$i\_S$i\_R2_001.fastq.gz | fastqc stdin:A_$i\_S$i\_R2_001` \
 `done`
