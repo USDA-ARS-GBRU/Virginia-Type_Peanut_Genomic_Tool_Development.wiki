@@ -8,7 +8,7 @@ Cite paper XXX.
 
 - [Genome Assembly](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Assembly)
 
-- Genome Polishing 
+- [Genome Polishing](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Polishing)
 
 - Genome Scaffolding 
 
