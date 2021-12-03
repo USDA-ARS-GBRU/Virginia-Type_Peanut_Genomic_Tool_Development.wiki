@@ -5,7 +5,7 @@ Cite paper XXX.
 
 ***De Novo* Genome Assembly**
 
-- Data Pre-Processing
+- Data Pre-Processing for Genome Assembly
 
 - Genome Polishing 
 
@@ -17,7 +17,7 @@ Cite paper XXX.
 
 **Marker Discovery**
 
-- Data Pre-Processing
+- Data Pre-Processing for Marker Discover
 
 - Variant Calling Pipeline 
 
