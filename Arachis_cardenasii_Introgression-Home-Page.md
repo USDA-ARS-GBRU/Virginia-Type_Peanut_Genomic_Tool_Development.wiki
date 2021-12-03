@@ -15,7 +15,7 @@ Cite paper XXX.
 
 - Genome Annotation 
 
-**Marker Discovery **
+**Marker Discovery**
 
 - Data Pre-Processing
 
