@@ -1,9 +1,10 @@
 ### Step 1 - Polish Genome with Long Read Data
-PacBio CLR Data
+Input - Raw genome contigs & PacBio CLR data 
+
 
 
 ### Step 2 - Polish Genome with Short read Data
-Illumina 150 bp PE data
+Input - PacBio-polished genome contigs & Illumina 150 bp PE data
 
 ### Generate Quick Summary Statistics for Illumina dataset
 
