@@ -6,7 +6,7 @@ Input - Raw genome contigs & PacBio CLR data
 ### Step 2 - Polish Genome with Short read Data
 Input - PacBio-polished genome contigs & Illumina 150 bp PE data
 
-### Generate Quick Summary Statistics for Illumina dataset
+## Generate Quick Summary Statistics for Illumina dataset
 
 Use [SeqKit](https://bioinf.shenwei.me/seqkit/usage/) version 0.10.1 for a general summary 
 
