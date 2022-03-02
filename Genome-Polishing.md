@@ -1,5 +1,5 @@
 ## Step 1 - Polish Genome with Long Read Data
-Input - Raw genome contigs & PacBio CLR data 
+Input - Raw genome contigs & PacBio CLR data from Bailey II cultivar
 
 ### Index reference genome contigs for samtools and pbmm2
 Create a [samtools](http://www.htslib.org/doc/samtools.html) and [pbmm2](https://github.com/PacificBiosciences/pbmm2) to create an index
@@ -30,7 +30,7 @@ arrow -j 40 --maskRadius 3 --minCoverage 15 OUT.sorted.bam -r BaileyII.contigs.f
 ```
 
 ## Step 2 - Polish Genome with Short read Data
-Input - PacBio-polished genome contigs & Illumina 150 bp PE data
+Input - PacBio-polished genome contigs & Illumina 150 bp PE data from Bailey II cultivar
 
 ### Generate Quick Summary Statistics for Illumina dataset
 
@@ -43,9 +43,12 @@ seqkit stats *.fq.gz
 Use [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) version 0.11.9 to assess the quality of the reads
 ```
 module load fastqc/0.11.9 java/1.8.0_121
-for i in {1..96};
-do
-    zcat A_$i\_S$i\_R1_001.fastq.gz | fastqc stdin:A_$i\_S$i\_R1_001
-    zcat A_$i\_S$i\_R2_001.fastq.gz | fastqc stdin:A_$i\_S$i\_R2_001
-done
+zcat R1_001.fastq.gz | fastqc stdin:R1_001
+zcat R2_001.fastq.gz | fastqc stdin:R2_001
+```
+
+Use [fastp](https://github.com/OpenGene/fastp) to clean the data 
+Add the --trim_poly_g flag if g-homopolymer is detected in the fastqc report
+```
+fastp -i R1_001.fastq -I R2_001.fastq --length_required 55 --detect_adapter_for_pe --cut_tail --cut_tail_window_size 4 --cut_tail_mean_quality 28 --trim_front1 8 --trim_front2 8 --average_qual 25 -o R1_001_OUT.fastq -O R1_002_OUT.fastq 
 ```
