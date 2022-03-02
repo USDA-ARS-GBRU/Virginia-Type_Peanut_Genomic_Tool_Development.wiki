@@ -2,7 +2,7 @@
 Input - Raw genome contigs & PacBio CLR data 
 
 ### Index reference genome contigs for samtools and pbmm2
-Create a [samtools](http://www.htslib.org/doc/samtools.html) and [pbmm2](https://github.com/PacificBiosciences/pbmm2)to create an index
+Create a [samtools](http://www.htslib.org/doc/samtools.html) and [pbmm2](https://github.com/PacificBiosciences/pbmm2) to create an index
 ```
 samtools faidx CANU_peanut.contigs.arrow.fasta
 pbmm2 index BaileyII.contigs.fasta BaileyII.contigs.fasta.mmi
@@ -16,6 +16,17 @@ pbmm2 align --alignment-threads 40 BaileyII.contigs.fasta IN.bam OUT.aligned.bam
 Use samtools to sort the bam file 
 ```
 samtools sort -@ 40 OUT.aligned.bam -o OUT.sorted.bam
+```
+
+Use samtools and pbindex to index the sorted bam file 
+```
+samtools index OUT.sorted.bam
+pbindex OUT.sorted.bam   
+```
+
+Use [smrtlink](https://www.pacb.com/wp-content/uploads/SMRT_Link_Installation_v701.pdf) arrow command to polish the genome
+```
+arrow -j 40 --maskRadius 3 --minCoverage 15 OUT.sorted.bam -r BaileyII.contigs.fasta -o ArrowVariants.gff -o CANU_peanut.contigs.arrow.fasta
 ```
 
 ## Step 2 - Polish Genome with Short read Data
