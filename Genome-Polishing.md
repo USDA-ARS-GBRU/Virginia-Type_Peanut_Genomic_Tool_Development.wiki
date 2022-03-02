@@ -1,5 +1,9 @@
-### Data
-Illumina 150 bp PE data was used to for polishing
+### Step 1 - Polish Genome with Long Read Data
+PacBio CLR Data
+
+
+### Step 2 - Polish Genome with Short read Data
+Illumina 150 bp PE data
 
 ### Generate Quick Summary Statistics for Illumina dataset
 
