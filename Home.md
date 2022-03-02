@@ -16,6 +16,8 @@ Cite paper XXX.
 
 - Genome Annotation 
 
+- Genome GO Term Assignment
+
 **Marker Discovery**
 
 - Variant Calling Pipeline 
