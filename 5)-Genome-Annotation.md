@@ -10,5 +10,9 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 
 ![16chart](https://user-images.githubusercontent.com/53481039/156579840-349b078c-267d-490d-bd44-3f58ce859d1d.png)
 
-### Changes
+### Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome
+- Three input RNA dataset, instead of one
+- the Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
+    - For example, during [Strawberry] transcriptome assembly I added the `--rf` flag to represent the strandedness of the data
+ 
 
