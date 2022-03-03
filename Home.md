@@ -10,7 +10,7 @@ Cite paper XXX.
 
 - [Genome Polishing](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Polishing)
 
-- Genome Scaffolding 
+- [Genome Scaffolding](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Scaffolding) 
 
 - Genome Gap-Filling 
 
