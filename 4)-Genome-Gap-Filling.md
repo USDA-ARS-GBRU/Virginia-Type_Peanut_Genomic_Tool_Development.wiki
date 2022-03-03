@@ -8,6 +8,7 @@ max-jobs-per-second: 10
 cluster-config:      "/lustre/project/gbru/gbru_peanut2/RawData/R5_dentist/snakemake_ragtag/cluster.yml"
 cluster:             "sbatch -N 1 -n {cluster.nCPUs} -p {cluster.partition} --mem={cluster.memory}"
 ```
+- cluster.yml
 
 ### Run [Dentist](https://github.com/a-ludi/dentist) for Genome Gap-Filling
 ```
