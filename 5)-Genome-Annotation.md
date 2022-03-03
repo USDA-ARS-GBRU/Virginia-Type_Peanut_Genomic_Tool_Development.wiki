@@ -14,8 +14,7 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 - Three input RNA dataset, instead of one
 - the Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
     - For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly I added the `--rf` flag to represent the strandedness of the data
-- Braker 
-    - Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
+- Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
 ## Start Editing here:
 - Combining data
     - Used AGAT agat_sp_merge_annotations.pl to combine data
