@@ -1,7 +1,7 @@
 ### Input Data
 - Scaffolded Bailey II genome sequence
 - Bailey II PacBio CLR data
-- config.yaml 
+- config.yaml (see block below)
 ```
 jobs:                50
 max-jobs-per-second: 10
