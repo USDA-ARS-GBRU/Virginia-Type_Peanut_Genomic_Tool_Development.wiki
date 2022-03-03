@@ -1,4 +1,4 @@
-### Data
+### Input Data
 
 PacBio Continous Long Read (CLR) Data was used as the input for genome assembly of the Bailey II genome
 
