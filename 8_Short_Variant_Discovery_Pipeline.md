@@ -14,7 +14,7 @@ Reference genome and cleaned short read data
 **Use [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) to do short read alignment:**
 
 ```
-#SBATCH --array=1-96
+#SBATCH --array=1-66
 
 module load bowtie2/2.3.4
 module list
@@ -58,7 +58,7 @@ Newly generated SAM files
 
 **Use [Samtools](http://www.htslib.org/doc/samtools.html) to filter the SAM files:**
 ```
-#SBATCH --array=1-96
+#SBATCH --array=1-66
 
 #export path to samtools 1.12 utils
 export PATH=/lustre/project/gbru/gbru_peanut2/wgs_vc/bin:$PATH
@@ -83,4 +83,25 @@ samtools sort -n -O bam -@ 8 $i\_S$i\_L002_p_PEQ12.sam \
 | samtools sort -O bam -@ 8 \
 | samtools markdup -s -S -d 2500 -m s -@ 8 - $i\_S$i\_L002_p_PEQ12_mdup.bam
 rm $i\_S$i\_L002_p_PEQ12.sam
+```
+
+## Step 4 - Validate the filtered SAM files
+**Input Data:** 
+Filtered SAM files
+**Validate files with [picard](https://github.com/broadinstitute/picard):**
+```
+#SBATCH --array=1-66
+
+module load picard/2.22.3
+module list
+
+###Set up array
+#make a file of names for the reads 2 be mapped named jobs with full paths
+i=$(sed -n "$SLURM_ARRAY_TASK_ID"p jobs)
+echo $i
+
+###Process Lane One
+java -jar /software/7/apps/picard/64/2.22.3/picard.jar ValidateSamFile I=$i\_S$i\_L001_p_PEQ12_mdup.bam MODE=SUMMARY
+###Process Lane Two
+java -jar /software/7/apps/picard/64/2.22.3/picard.jar ValidateSamFile I=$i\_S$i\_L002_p_PEQ12_mdup.bam MODE=SUMMARY
 ```
