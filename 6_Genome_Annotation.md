@@ -12,8 +12,25 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 
 **Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome**
 * Three input RNA datasets, instead of one
+* Process IsoSeq data to obtain unique, full-length, high-quality isoforms via [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step)
+
+```
+### Index Reference Genome
+#minimap2-2.24_x64-linux/minimap2 -d BaileyII_genome.mmi BaileyII_genome.fasta
+
+### Map IsoSeq Data
+minimap2-2.24_x64-linux/minimap2 -t 30 -ax splice -uf --secondary=no -C5 BaileyII_genome.fasta hq_transcripts.fastq > hq_transcripts.fastq.sam 2> hq_transcripts.fastq.sam.log
+
+### Sort SAM file
+sort -k 3,3 -k 4,4n hq_transcripts.fastq.sam > hq_transcripts.fastq.sorted.sam
+
+### Collapse Isoforms
+collapse_isoforms_by_sam.py --input hq_transcripts.fastq --fq -s hq_transcripts.fastq.sorted.sam -o hq_transcripts_collapsed --cpus 1
+
+```
+
 * The Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
-* * For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly the `--rf` flag was used to represent the strandedness of the data
+    * For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly the `--rf` flag was used to represent the strandedness of the data
 * Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
 * Combining Data
     * Combining the two short read datasets before BRAKER2
@@ -21,7 +38,8 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 ```
 agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
 ```
-* * Combining the two short read datasets before BRAKER2  
+
+* * Combining the two short read datasets before BRAKER2  #need to get rid of double bullet
 
 ```
 #!/bin/bash
