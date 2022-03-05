@@ -11,12 +11,18 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 ![image](https://user-images.githubusercontent.com/53481039/156902921-7131243f-4bf3-486f-8c8a-293a62cddf78.png)
 
 **Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome**
-- Three input RNA datasets, instead of one
-- The Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
-    - For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly the `--rf` flag was used to represent the strandedness of the data
-- Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
-- Combining Data
-    - Combining the two short read datasets before BRAKER2  
+* Three input RNA datasets, instead of one
+* The Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
+* * For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly the `--rf` flag was used to represent the strandedness of the data
+* Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
+* Combining Data
+    * Combining the two short read datasets before BRAKER2
+
+```
+agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
+```
+* * Combining the two short read datasets before BRAKER2  
+
 ```
 #!/bin/bash
 
@@ -63,8 +69,4 @@ env time -v singularity run \
         --gff3
 ```
 
-    - Combining the two short read datasets before BRAKER2  
 
-```
-agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
-```
