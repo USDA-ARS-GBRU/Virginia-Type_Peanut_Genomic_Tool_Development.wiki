@@ -11,7 +11,7 @@ FILL
 
 Reference genome and cleaned short read data
 
-**Use [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) to do short read alignment**
+**Use [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) to do short read alignment:**
 
 ```
 #SBATCH --array=1-96
@@ -51,6 +51,36 @@ bowtie2 --phred33 --end-to-end --very-sensitive --rg-id $ID --rg SM:$SM --rg PL:
 -p 4 -x BaileyII_rearranged_joined -1 $LINE\_S$LINE\_L002_R1_001_p.fastq.gz -2 $LINE\_S$LINE\_L002_R2_001_p.fastq.gz \
 -S $LINE\_S$LINE\_L002_p.sam
 ```
-## Step 3 - Clean Alignemnt Files
-**Input Data: **
- 
+## Step 3 - Clean Alignment Files
+**Input Data:**
+
+Newly generated SAM files 
+
+**Use [Samtools](http://www.htslib.org/doc/samtools.html) to filter the SAM files:**
+```
+#SBATCH --array=1-96
+
+#export path to samtools 1.12 utils
+export PATH=/lustre/project/gbru/gbru_peanut2/wgs_vc/bin:$PATH
+
+###Set up array
+#make a file of names for the reads 2 be mapped named jobs with full paths
+i=$(sed -n "$SLURM_ARRAY_TASK_ID"p jobs)
+echo $i
+
+###Process Lane One
+samtools view -h -o $i\_S$i\_L001_p_PEQ12.sam -f 2 -F 12 -q 12 -@ 8 $i\_S$i\_L001_p.sam
+samtools sort -n -O bam -@ 8 $i\_S$i\_L001_p_PEQ12.sam \
+| samtools fixmate -m - - \
+| samtools sort -O bam -@ 8 \
+| samtools markdup -s -S -d 2500 -m s -@ 8 - $i\_S$i\_L001_p_PEQ12_mdup.bam
+rm $i\_S$i\_L001_p_PEQ12.sam
+
+###Process Lane Two
+samtools view -h -o $i\_S$i\_L002_p_PEQ12.sam -f 2 -F 12 -q 12 -@ 8 $i\_S$i\_L002_p.sam
+samtools sort -n -O bam -@ 8 $i\_S$i\_L002_p_PEQ12.sam \
+| samtools fixmate -m - - \
+| samtools sort -O bam -@ 8 \
+| samtools markdup -s -S -d 2500 -m s -@ 8 - $i\_S$i\_L002_p_PEQ12_mdup.bam
+rm $i\_S$i\_L002_p_PEQ12.sam
+```
