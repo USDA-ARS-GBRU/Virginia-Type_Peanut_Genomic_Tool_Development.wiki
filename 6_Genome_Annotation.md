@@ -62,15 +62,9 @@ env time -v singularity run \
         --nocleanup \
         --gff3
 ```
+
     - Combining the two short read datasets before BRAKER2  
-```
 
 ```
-# To merge the two infrence-based datasets
 agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
-
 ```
-
-- IsoSeq Processing  
--Combining data
-
