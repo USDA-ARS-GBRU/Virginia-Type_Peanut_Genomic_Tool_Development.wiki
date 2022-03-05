@@ -12,18 +12,17 @@ Cite paper XXX.
 
 - [Scaffolding](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Scaffolding) 
 
-- [Gap Filling](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/4)-Genome-Gap-Filling) 
+- [Gap Filling]
 
-- [Access Quality](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/5)-Access-Genome-Quality)
+- [Access Quality]
 
-- [Annotation](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/6)-Genome-Annotation) 
+- [Annotation]
 
 - GO Term Assignment
 
 **Marker Discovery**
 
-- [Short Variant Discovery Pipeline: Joint Calling](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/7)-Short-Variant-Discovery-Pipeline---Joint-Calling)
+- [Short Variant Discovery Pipeline: Joint Calling]
 
-- [Variant Filtering](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/8)-Variant-Dataset-Filtering)
-
+- [Variant Filtering]
 
