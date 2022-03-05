@@ -1,10 +1,10 @@
-### Input Data
+**Input Data:** 
 - Linear Bailey II contigs that have been scaffolded by BioNano
 - corrected PacBio CLR data (intermediate data in the CANU pipeline)
 - a reference genome: [Tifrunner version two](https://peanutbase.org/data/v2/Arachis/hypogaea/genomes/Tifrunner.gnm2.J5K5/)
 - a text file of reference genome sequences to exclude, I excluded unplaced scaffolds of Tifrunner v2 in a text file called exclude.txt
 
-### [RagTag](https://github.com/malonge/RagTag/wiki) correction and scaffolding
+**[RagTag](https://github.com/malonge/RagTag/wiki) correction and scaffolding**
 
 ```
 module load ragtag/1.0.1
