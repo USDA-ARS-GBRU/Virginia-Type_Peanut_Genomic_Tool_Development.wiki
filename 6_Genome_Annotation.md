@@ -8,8 +8,7 @@
 **Method** \
 To annotate the Bailey II genome I followed the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline, which is a [BIND](https://github.com/eswlab/orphan-prediction) method tailored for peanut. However, instead of using one RNA dataset, I incorporated three datasets into the pipeline.
 
-![16_annot](https://user-images.githubusercontent.com/53481039/156902888-d5f8c076-ff90-4d1b-8cca-a04bada7bda8.png)
-
+![16_annot](https://user-images.githubusercontent.com/53481039/156902916-85dc6e4c-9a7e-4bc4-a2ca-77b3edfef3bb.png)
 
 **Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome**
 - Three input RNA datasets, instead of one
