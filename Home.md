@@ -6,21 +6,21 @@ Cite paper XXX.
 
 ***De Novo* Genome Assembly**
 
-- [Genome Assembly](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Assembly)
+- [Assembly](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Assembly)
 
-- [Genome Polishing](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Polishing)
+- [Polishing](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Polishing)
 
-- [Genome Scaffolding](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Scaffolding) 
+- [Scaffolding](https://github.com/USDA-ARS-GBRU/Arachis_cardenasii_Introgression/wiki/Genome-Scaffolding) 
 
-- Genome Gap-Filling 
+- Gap-Filling 
 
-- Genome Annotation 
+- Annotation 
 
-- Genome GO Term Assignment
+- GO Term Assignment
 
 **Marker Discovery**
 
-- Variant Calling Pipeline 
+- Short Variant Discovery Pipeline - Joint Calling
 
 - VCF Filtering
 
