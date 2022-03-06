@@ -1,10 +1,29 @@
 ## Step 1 - Clean Data
-**Input Data: **
-FILL 
-**Assess Quality with Fastqc **
-FILL
-**Do cleaning with Fastp**
-FILL
+**Input Data:**
+
+Raw short read data in fastq format from the sequencing center
+ 
+**Assess Quality with [seqkit](https://bioinf.shenwei.me/seqkit/), [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), and [MultiQC](https://multiqc.info/)**
+```
+# Summarize volume of data with seqkit stats version 0.10.1 
+seqkit stats <in_files>
+
+# Run fastQC to assess the quality of data
+for i in {1..66};
+do
+        zcat $i\_S$i\_R1_001.fastq.gz | fastqc stdin:$i\_S$i\_R1_001
+        zcat $i\_S$i\_R2_001.fastq.gz | fastqc stdin:$i\_S$i\_R2_001
+done
+
+# Run MultiQC in the same folder to condense fastQC results
+multiqc .
+```
+
+**Do necessary cleaning with Fastp**
+```
+#fastp version 0.20.1 
+./fastp -i <prefix>_R1.fastq.gz -I <prefix>_R2.fastq.gz -o <prefix>_R1_p.fastq.gz -O <prefix>_R2_p.fastq.gz -j <prefix>.json -h <prefix>.html --length_required 55 --detect_adapter_for_pe --trim_poly_g --cut_tail --cut_tail_window_size 4 --cut_tail_mean_quality 28 --trim_front1 12 --trim_front2 12 -average_qual 25
+```
 
 ## Step 2 - Align Short Read Data to Reference Genome
 **Input Data:** 
@@ -85,7 +104,7 @@ samtools sort -n -O bam -@ 8 $i\_S$i\_L002_p_PEQ12.sam \
 rm $i\_S$i\_L002_p_PEQ12.sam
 ```
 
-## Step 4 - Validate the filtered BAM files
+## Step 4 - Validate BAM files
 **Input Data:** 
 
 Filtered BAM files
