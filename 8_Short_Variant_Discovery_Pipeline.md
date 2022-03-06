@@ -19,7 +19,7 @@ done
 multiqc .
 ```
 
-**Do necessary cleaning with Fastp**
+**Do necessary cleaning with [fastp](https://github.com/OpenGene/fastp)**
 ```
 #fastp version 0.20.1 
 ./fastp -i <prefix>_R1.fastq.gz -I <prefix>_R2.fastq.gz -o <prefix>_R1_p.fastq.gz -O <prefix>_R2_p.fastq.gz -j <prefix>.json -h <prefix>.html --length_required 55 --detect_adapter_for_pe --trim_poly_g --cut_tail --cut_tail_window_size 4 --cut_tail_mean_quality 28 --trim_front1 12 --trim_front2 12 -average_qual 25
