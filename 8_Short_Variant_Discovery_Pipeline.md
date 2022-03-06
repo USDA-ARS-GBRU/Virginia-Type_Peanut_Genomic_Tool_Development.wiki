@@ -112,7 +112,7 @@ java -jar /software/7/apps/picard/64/2.22.3/picard.jar ValidateSamFile I=$i\_S$i
 ## Step 5 - Haplotypecaller
 **Input Data:**
 
-Filtered & validated BAM files and reference genome
+Reference genome and Filtered & validated BAM files
 
 **Use [GATK](https://gatk.broadinstitute.org/hc/en-us)'s haplotype caller to generate a <prefix>.g.vcf.gz for each individual in the population**
 
@@ -145,3 +145,41 @@ gatk HaplotypeCaller -R BaileyII_rearranged_joined.fasta -I $i\_S$i\_L001_p_PEQ1
 -I $i\_S$i\_L002_p_PEQ12_mdup.bam -O S$i\_BaileyII.g.vcf.gz -ERC GVCF
 ```
 
+## Step 6 - Create Interval List
+**Input Data:**
+
+Reference genome and desired bin length
+
+**Use GATK to preprocess intervals:**
+```
+module load gatk/4.0.8.1
+module list
+
+###Make Intervals
+gatk PreprocessIntervals \
+          -R BaileyII_genome.fasta \
+          --bin-length 400000 \
+          --padding 0 \
+          -O B2.interval_list
+```
+
+## Step 7 - Full Population Variant Calling
+**Input Data:**
+
+Reference genome, B2.interval_list, and <prefix>.g.vcf.gz files
+
+**Use GATK to do joint calling across the entire population:**
+```
+module load gatk/4.0.8.1 samtools/1.10 picard
+module list
+
+### Make List of your input g.vcf.gz files, made with echo loop in shell
+VCF_LIST='--variant S1_BaileyII.g.vcf.gz --variant S2_BaileyII.g.vcf.gz --variant S3_BaileyII.g.vcf.gz --variant S4_BaileyII.g.vcf.gz --variant S5_BaileyII.g.vcf.gz --variant S6_BaileyII.g.vcf.gz --variant S7_BaileyII.g.vcf.gz --variant S8_BaileyII.g.vcf.gz --variant S9_BaileyII.g.vcf.gz --variant S10_BaileyII.g.vcf.gz --variant S11_BaileyII.g.vcf.gz --variant S12_BaileyII.g.vcf.gz --variant S13_BaileyII.g.vcf.gz --variant S14_BaileyII.g.vcf.gz --variant S15_BaileyII.g.vcf.gz --variant S16_BaileyII.g.vcf.gz --variant S17_BaileyII.g.vcf.gz --variant S18_BaileyII.g.vcf.gz --variant S19_BaileyII.g.vcf.gz --variant S20_BaileyII.g.vcf.gz --variant S21_BaileyII.g.vcf.gz --variant S22_BaileyII.g.vcf.gz --variant S23_BaileyII.g.vcf.gz --variant S24_BaileyII.g.vcf.gz --variant S25_BaileyII.g.vcf.gz --variant S26_BaileyII.g.vcf.gz --variant S27_BaileyII.g.vcf.gz --variant S28_BaileyII.g.vcf.gz --variant S29_BaileyII.g.vcf.gz --variant S30_BaileyII.g.vcf.gz --variant S31_BaileyII.g.vcf.gz --variant S32_BaileyII.g.vcf.gz --variant S33_BaileyII.g.vcf.gz --variant S34_BaileyII.g.vcf.gz --variant S35_BaileyII.g.vcf.gz --variant S36_BaileyII.g.vcf.gz --variant S37_BaileyII.g.vcf.gz --variant S38_BaileyII.g.vcf.gz --variant S39_BaileyII.g.vcf.gz --variant S40_BaileyII.g.vcf.gz --variant S41_BaileyII.g.vcf.gz --variant S42_BaileyII.g.vcf.gz --variant S43_BaileyII.g.vcf.gz --variant S44_BaileyII.g.vcf.gz --variant S45_BaileyII.g.vcf.gz --variant S46_BaileyII.g.vcf.gz --variant S47_BaileyII.g.vcf.gz --variant S48_BaileyII.g.vcf.gz --variant S49_BaileyII.g.vcf.gz --variant S50_BaileyII.g.vcf.gz --variant S52_BaileyII.g.vcf.gz --variant S53_BaileyII.g.vcf.gz --variant S54_BaileyII.g.vcf.gz --variant S55_BaileyII.g.vcf.gz --variant S56_BaileyII.g.vcf.gz --variant S57_BaileyII.g.vcf.gz --variant S58_BaileyII.g.vcf.gz --variant S59_BaileyII.g.vcf.gz --variant S60_BaileyII.g.vcf.gz --variant S61_BaileyII.g.vcf.gz --variant S62_BaileyII.g.vcf.gz --variant S63_BaileyII.g.vcf.gz --variant S64_BaileyII.g.vcf.gz --variant S66_BaileyII.g.vcf.gz'
+
+###CombineGVCF
+gatk --java-options "-Xmx1200g" CombineGVCFs --intervals B2.interval_list -R BaileyII_genome.fasta $VCF_LIST -O cohort94.g.vcf.gz
+
+###Joint Calling
+gatk --java-options "-Xmx1200g" GenotypeGVCFs --TMP_DIR /lustre/project/gbru/gbru_peanut2/tmp_gatk/ -R BaileyII_genome.fasta \
+-V cohort66.g.vcf.gz -O joint66final_tmpdir.vcf.gz
+```
