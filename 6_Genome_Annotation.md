@@ -1,16 +1,16 @@
-**Input Data**
+**Input Data:**
 - Bailey II genome
 - Bailey II short read RNASeq data 
 - Bailey II long read IsoSeq data 
 - [_A. hypogaea_ cv. Tifrunner short read RNASeq data](https://www.peanutbase.org/gene_expression/atlas) 
 - [_A. hypogaea_ custom repeat library](https://legumeinfo.org/data/v2/Arachis/hypogaea/repeats/Tifrunner.rpt.GZZS/) 
 
-**Method** \
+**Method:** \
 To annotate the Bailey II genome I followed the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline, which is a [BIND](https://github.com/eswlab/orphan-prediction) method tailored for peanut. However, instead of using one RNA dataset, I incorporated three datasets into the pipeline.
 
 ![image](https://user-images.githubusercontent.com/53481039/156902921-7131243f-4bf3-486f-8c8a-293a62cddf78.png)
 
-**Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome**
+**Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome:**
 * Three input RNA datasets, instead of one
 * Process IsoSeq data to obtain unique, full-length, high-quality isoforms via [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step)
 
