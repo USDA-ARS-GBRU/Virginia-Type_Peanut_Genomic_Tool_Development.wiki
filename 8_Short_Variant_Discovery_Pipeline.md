@@ -38,6 +38,9 @@ Reference genome and cleaned short read data
 module load bowtie2/2.3.4
 module list
 
+#IN SHELL MAKE INDEX#################################################################################################
+#bowtie2-build BaileyII_rearranged_joined.fasta BaileyII_rearranged_joined
+
 #Set Up Array########################################################################################################
 #make a file of numbers for the reads 2 be mapped named 'jobs'
 LINE=$(sed -n "$SLURM_ARRAY_TASK_ID"p jobs)
