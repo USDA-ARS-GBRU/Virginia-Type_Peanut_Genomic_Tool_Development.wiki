@@ -32,7 +32,7 @@ collapse_isoforms_by_sam.py --input hq_transcripts.fastq --fq -s hq_transcripts.
 * The Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
     * For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly the `--rf` flag was used to represent the strandedness of the data
 * Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
-* Combined the two inference-based datasets with [AGAT](https://agat.readthedocs.io/en/latest/index.html)
+* Combined the two inference-based datasets with [AGAT](https://agat.readthedocs.io/en/latest/index.html). In the image above this is where the two red rectangles are combined into one purple rectangle.
 
 ```
 agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
