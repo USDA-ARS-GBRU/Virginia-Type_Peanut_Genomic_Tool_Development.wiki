@@ -3,7 +3,7 @@
 
 Raw short read data in fastq format from the sequencing center
  
-**Assess Quality with [seqkit](https://bioinf.shenwei.me/seqkit/), [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), and [MultiQC](https://multiqc.info/)**
+**Assess quality with [seqkit](https://bioinf.shenwei.me/seqkit/), [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), and [MultiQC](https://multiqc.info/)**
 ```
 # Summarize volume of data with seqkit stats version 0.10.1 
 seqkit stats <in_files>
