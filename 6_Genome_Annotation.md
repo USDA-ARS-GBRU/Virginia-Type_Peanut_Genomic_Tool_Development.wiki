@@ -11,8 +11,8 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 ![image](https://user-images.githubusercontent.com/53481039/156902921-7131243f-4bf3-486f-8c8a-293a62cddf78.png)
 
 **Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome:**
-* Three input RNA datasets, instead of one
-* Process IsoSeq data to obtain unique, full-length, high-quality isoforms via [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step)
+* Three input RNA datasets (depicted in gray ovals in the image above), instead of one
+* Processed IsoSeq data to obtain unique, full-length, high-quality isoforms via [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step)
 
 ```
 ### Index Reference Genome
@@ -32,7 +32,7 @@ collapse_isoforms_by_sam.py --input hq_transcripts.fastq --fq -s hq_transcripts.
 * The Bailey II RNASeq data was directional, so parameters within the annotation pipeline were set to reflect the directional nature of the data
     * For example, during [Strawberry](https://github.com/ruolin/strawberry) transcriptome assembly the `--rf` flag was used to represent the strandedness of the data
 * Ran [BRAKER2](https://github.com/Gaius-Augustus/BRAKER#running-braker) using RNASeq data only (no protein) with a hard masked genome
-* Combining the two inference-based datasets
+* Combined the two inference-based datasets with [AGAT](https://agat.readthedocs.io/en/latest/index.html)
 
 ```
 agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
