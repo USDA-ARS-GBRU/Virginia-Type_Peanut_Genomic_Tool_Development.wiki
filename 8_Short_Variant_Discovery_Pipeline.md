@@ -188,7 +188,7 @@ gatk PreprocessIntervals \
 ## Step 7 - Full Population Variant Calling
 **Input Data:**
 
-Reference genome, B2.interval_list, and <prefix>.g.vcf.gz files
+Reference genome, B2.interval_list, and prefix.g.vcf.gz files
 
 **Use GATK to do joint calling across the entire population:**
 ```
