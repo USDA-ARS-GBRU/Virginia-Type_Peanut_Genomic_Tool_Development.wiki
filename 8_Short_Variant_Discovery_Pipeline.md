@@ -134,7 +134,7 @@ java -jar /software/7/apps/picard/64/2.22.3/picard.jar ValidateSamFile I=$i\_S$i
 ## Step 5 - Haplotypecaller
 **Input Data:**
 
-Reference genome and Filtered & validated BAM files
+Reference genome and filtered & validated BAM files
 
 **Use [GATK](https://gatk.broadinstitute.org/hc/en-us)'s haplotype caller to generate a <prefix>.g.vcf.gz for each individual in the population**
 
