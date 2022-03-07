@@ -1,5 +1,5 @@
 **Input Data:** \
-PacBio Continous Long Read (CLR) Data was used as the input for genome assembly of the Bailey II genome
+PacBio Continous Long Read (CLR) Data was used as the input for Bailey II genome assembly
 
 **Genome Assembly with [CANU ](https://canu.readthedocs.io/en/latest/index.html) version 1.9** 
 
