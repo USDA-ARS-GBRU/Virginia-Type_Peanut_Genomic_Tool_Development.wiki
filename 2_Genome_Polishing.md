@@ -1,5 +1,6 @@
 ## Step 1 - Polish Genome with Long Read Data
 **Input:**
+
 Raw genome contigs & PacBio CLR data from Bailey II cultivar
 
 **Create a [samtools](http://www.htslib.org/doc/samtools.html) and [pbmm2](https://github.com/PacificBiosciences/pbmm2) to create an index:**
@@ -31,6 +32,7 @@ arrow -j 40 --maskRadius 3 --minCoverage 15 OUT.sorted.bam -r BaileyII.contigs.f
 
 ## Step 2 - Polish Genome with Short read Data
 **Input:**
+
 PacBio-polished genome contigs & Illumina 150 bp PE data from Bailey II cultivar
 
 **Use [SeqKit](https://bioinf.shenwei.me/seqkit/usage/) version 0.10.1 for a general summary:** 
