@@ -114,7 +114,7 @@ java -jar /PATH/picard.jar ValidateSamFile I=$i\_S$i\_L002_p_PE_mdup.bam MODE=SU
 
 **Use [bamaddrg](https://github.com/ekg/bamaddrg) to add read groups that [_freebayes_](https://github.com/freebayes/freebayes) will recognize, and use freebayes to call variants on the computationally duplicated parts of the reference genome:**
 
-**regions.txt file used:**
+**region.txt file used:**
 
 ```
 arahy.BaileyII.gnm1.chr02:102624496-104866288
@@ -207,4 +207,45 @@ bamaddrg -b 10_S10_L001_p_PE_mdup.bam -s 10 -r 10.1 -b 10_S10_L002_p_PE_mdup.bam
 --min-mapping-quality 0 \
 --min-coverage 5 \
 -v $i\.vcf
+```
+
+## Filter Variant Sites 
+
+**Use samtools, [VCFtools](https://vcftools.github.io/man_latest.html), and [BCFtools](https://samtools.github.io/bcftools/bcftools.html) to filter the marker set:**
+
+```
+#SBATCH --array=1-6 #one job per region
+
+i=$(sed -n "$SLURM_ARRAY_TASK_ID"p region.txt)
+echo $i
+
+ml htslib samtools bcftools vcftools plink/1.9
+
+### Sort & compress origonal file [use tmp, compress the output, name the output like so]
+bcftools sort $i\.vcf -O z -o $i\.5.vcf.gz
+tabix -p vcf $i\.5.vcf.gz
+
+### 3 - Keep Biallelic Sites
+vcftools --gzvcf $i\.5.sorted.vcf.gz --remove-indels --min-alleles 2 --max-alleles 2 --recode --out $i\.3
+### sort & compress
+bcftools sort $i\.3.recode.vcf -O z -o $i\.3.sorted.vcf.gz
+
+### 6.0 - Filter by 0 Missingness
+vcftools --gzvcf  $i\.3.sorted.vcf.gz --max-missing 1.0 --recode --out $i\.6
+### sort & compress
+bcftools sort $i\.6.recode.vcf -O z -o $i\.6.sorted.vcf.gz
+
+### 6.5 - Filter 5<=x<=200 site depth
+vcftools --gzvcf $i\.6.sorted.vcf.gz --min-meanDP 5 --max-meanDP 200 --recode --out $i\.6.5
+### sort & compress
+bcftools sort $i\.6.5.recode.vcf -O z -o $i\.6.5.sorted.vcf.gz
+
+### 8 - Remove monomorphic sites
+vcftools --gzvcf $i\.6.5.sorted.vcf.gz --non-ref-ac-any 1 --recode --out $i\.8
+### sort & compress
+bcftools sort $i\.8.recode.vcf -O z -o $i\.8.sorted.vcf.gz
+
+### 7 - Remove all sites without an alternative homozygous call
+bcftools view -i 'GT="AA"' $i\.8.sorted.vcf.gz -O v -o $i\.7.vcf
+bcftools sort $i\.7.vcf -O z -o $i\.7.vcf.gz
 ```
