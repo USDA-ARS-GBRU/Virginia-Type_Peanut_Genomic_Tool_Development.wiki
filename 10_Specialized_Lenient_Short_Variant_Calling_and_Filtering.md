@@ -6,6 +6,8 @@ It can be observed that tetraploid peanut reference genomes, like Bailey II and 
 
 Cleaned, short read DNA Illumina data for a population of 66 individuals, Bailey II reference genome, and genomic coordinates of the computationally duplicated part of the reference genome
 
+## Step 1 - Alignment
+
 **Align Illumina data to Bailey II with [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml):**
 
 ```
