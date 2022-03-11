@@ -105,7 +105,21 @@ java -jar /PATH/picard.jar ValidateSamFile I=$i\_S$i\_L001_p_PE_mdup.bam MODE=SU
 java -jar /PATH/picard.jar ValidateSamFile I=$i\_S$i\_L002_p_PE_mdup.bam MODE=SUMMARY
 ```
 
-**Use bamaddrg to add read groups that freebayes will recognize, and use freebayes to call variants on the computationally duplicated parts of the reference genome:**
+**Use [bamaddrg](https://github.com/ekg/bamaddrg) to add read groups that [_freebayes_](https://github.com/freebayes/freebayes) will recognize, and use freebayes to call variants on the computationally duplicated parts of the reference genome:**
+
+**regions.txt file used:**
+
+```
+arahy.BaileyII.gnm1.chr02:102624496-104866288
+arahy.BaileyII.gnm1.chr12:118633482-120875274
+arahy.BaileyII.gnm1.chr05:0-6377890
+arahy.BaileyII.gnm1.chr15:0-6377890
+arahy.BaileyII.gnm1.chr06:117209951-119095274
+arahy.BaileyII.gnm1.chr16:148700593-150585916
+```
+
+
+**script:**
 
 ```
 #SBATCH --array=1-6 # a job for each genomic region
