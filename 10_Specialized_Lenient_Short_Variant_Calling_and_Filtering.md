@@ -6,7 +6,7 @@ It can be observed that tetraploid peanut reference genomes, like Bailey II and 
 
 Cleaned, short read DNA Illumina data for a population of 66 individuals, Bailey II reference genome, and genomic coordinates of the computationally duplicated part of the reference genome
 
-## Step 1 - Alignment
+## Step 1 - Align Short Read Data to Bailey II
 
 **Align Illumina data to Bailey II with [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml):**
 
@@ -57,6 +57,8 @@ bowtie2 --phred33 --end-to-end --very-sensitive --rg-id $ID --rg SM:$SM --rg PL:
 -S $LINE\_S$LINE\_L002_p.sam
 ```
 
+## Step 2 - Lenient Alignment Filtering and Mark Duplicates
+
 **Use [samtools](http://www.htslib.org/doc/samtools.html) for filtering alignments and marking duplicates (_no minimum mapping quality threshold_):**
 
 ```
@@ -86,6 +88,7 @@ samtools sort -n -O bam -@ 8 $i\_S$i\_L002_p_PE.sam \
 
 rm $i\_S$i\_L002_p_PE.sam
 ```
+## Step 3 - Validate Alignment Files
 
 **Validate the alignment files with [picard](https://broadinstitute.github.io/picard/):**
 
@@ -106,6 +109,8 @@ java -jar /PATH/picard.jar ValidateSamFile I=$i\_S$i\_L001_p_PE_mdup.bam MODE=SU
 ###Process Lane Two
 java -jar /PATH/picard.jar ValidateSamFile I=$i\_S$i\_L002_p_PE_mdup.bam MODE=SUMMARY
 ```
+
+## Step 4 - Correct Read Group and Do Variant Calling
 
 **Use [bamaddrg](https://github.com/ekg/bamaddrg) to add read groups that [_freebayes_](https://github.com/freebayes/freebayes) will recognize, and use freebayes to call variants on the computationally duplicated parts of the reference genome:**
 
