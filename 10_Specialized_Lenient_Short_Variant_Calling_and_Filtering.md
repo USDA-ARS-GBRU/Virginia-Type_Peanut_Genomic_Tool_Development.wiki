@@ -209,7 +209,7 @@ bamaddrg -b 10_S10_L001_p_PE_mdup.bam -s 10 -r 10.1 -b 10_S10_L002_p_PE_mdup.bam
 -v $i\.vcf
 ```
 
-## Filter Variant Sites 
+## Step 5 - Filter Variant Sites 
 
 **Use samtools, [VCFtools](https://vcftools.github.io/man_latest.html), and [BCFtools](https://samtools.github.io/bcftools/bcftools.html) to filter the marker set:**
 
