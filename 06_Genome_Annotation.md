@@ -12,7 +12,7 @@ To annotate the Bailey II genome I followed the [BIND_annotation](https://github
 
 **Major changes to the [BIND_annotation](https://github.com/PeanutBase/BIND_annotation) pipeline in annotating the Bailey II genome:**
 * Three input RNA datasets (depicted in gray ovals in the image above), instead of one
-* Processed IsoSeq data to obtain unique, full-length, high-quality isoforms via [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step)
+* Processed IsoSeq data to obtain unique, full-length, high-quality isoforms via [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step). Isoforms from Cupcake were incorporated with Bailey II RNASeq data at the Mikado pick step as the 'reference' annotation.
 
 ```
 ### Index Reference Genome
