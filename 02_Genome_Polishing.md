@@ -66,7 +66,7 @@ samtools sort canu_BaileyII_Arrowrd1_bowtie2_sensitive.sam -o canu_BaileyII_Arro
 samtools index canu_BaileyII_Arrowrd1_bowtie2_sensitive_sorted.bam
 ```
 
-**Use [Pilon](https://github.com/broadinstitute/pilon) v. 1.23 for polishing:** 
+**Use [Pilon](https://github.com/broadinstitute/pilon) version 1.23 for polishing:** 
 ```
 java -Xmx1250G -jar /software/7/apps/pilon/1.23/pilon-1.23.jar --genome CANU_peanut.contigs.arrow.fasta --frags canu_BaileyII_Arrowrd1_bowtie2_sensitive_sorted.bam --output canu_BaileyII_Arrowrd1_Pilon --changes --vcf --tracks --diploid --fix indels,gaps,local --nostrays
 ```
