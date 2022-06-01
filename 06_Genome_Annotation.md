@@ -38,6 +38,7 @@ collapse_isoforms_by_sam.py --input hq_transcripts.fastq --fq -s hq_transcripts.
 agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
 ```
 
+* Used a custom repeat library 'arahy.Tifrunner.rpt.GZZS.repeats.fna' from the Tifrunner genome
 * Running BRAKER2 with two short read datasets
 
 ```
