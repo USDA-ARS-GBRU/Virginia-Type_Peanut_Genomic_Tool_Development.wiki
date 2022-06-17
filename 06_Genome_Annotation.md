@@ -90,6 +90,6 @@ env time -v singularity run \
 ```
 
 ## Annotate Repetative Content 
-
+*** Use [RepeatMasker](https://www.repeatmasker.org/webrepeatmaskerhelp.html#uses) to screen genome for 'interspersed repeats and low complexity DNA sequences': ***
 
 ## Standardize and Compare Annotations 
