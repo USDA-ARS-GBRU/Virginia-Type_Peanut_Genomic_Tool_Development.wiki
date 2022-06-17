@@ -1,8 +1,9 @@
 ## Generate Summary Statistics
 **Input Data:** 
 
-Genome that you want to generate a summary from 
-Note: If you plan to run these statistics for many genomes by way of comparison, be sure to only compare chromosomes (i.e. no unplaced scaffolds). If you do not equalize for unplaced scaffolds it may influence the comparison.
+Genome that you want to generate a summary from
+ 
+Note: If you plan to run these statistics for many genomes (or many drafts of the same genome) by way of comparison, be sure to only compare chromosomes (i.e. no unplaced scaffolds). If you do not equalize for unplaced scaffolds it may influence the comparison.
 
 **Run [BBtools](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/) for basic statistics:**
 
