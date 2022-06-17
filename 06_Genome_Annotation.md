@@ -1,4 +1,4 @@
-*** General Annotation ***
+## General Annotation
 
 **Input Data:**
 - Bailey II genome
@@ -89,7 +89,7 @@ env time -v singularity run \
         --gff3
 ```
 
-*** Annotate Repetative Content ***
+## Annotate Repetative Content 
 
 
-*** Standardize and Compare Annotations ***
+## Standardize and Compare Annotations 
