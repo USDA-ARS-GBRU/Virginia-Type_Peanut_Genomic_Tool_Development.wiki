@@ -40,7 +40,7 @@ collapse_isoforms_by_sam.py --input hq_transcripts.fastq --fq -s hq_transcripts.
 agat_sp_merge_annotations.pl --gff BaileyII_Directional_InferenceBased.gff3 --gff JClev_NonDirectional_InferenceBased.gff3 --out Combined_Inference_based
 ```
 
-* Used a custom repeat library 'arahy.Tifrunner.rpt.GZZS.repeats.fna' from the Tifrunner genome
+* Used the _A. hypogaea_ custom repeat library _arahy.Tifrunner.rpt.GZZS.repeats.fna_ from the Tifrunner genome
 * Running BRAKER2 with two short read datasets
 
 ```
@@ -90,6 +90,20 @@ env time -v singularity run \
 ```
 
 ## Annotate Repetative Content 
-*** Use [RepeatMasker](https://www.repeatmasker.org/webrepeatmaskerhelp.html#uses) to screen genome for 'interspersed repeats and low complexity DNA sequences': ***
+**Use [RepeatMasker](https://www.repeatmasker.org/webrepeatmaskerhelp.html#uses) to screen genome for interspersed repeats and low complexity DNA sequences:**
+
+Inputs are genome(s) split by chromosome and the custom repeat library _arahy.Tifrunner.rpt.GZZS.repeats.fna_ from above
+
+```
+### SCRIPT ###
+I=$(cat job.list | sed -n ${SLURM_ARRAY_TASK_ID}p)
+echo running repeatmasker for chr $I
+
+ml repeatmasker
+cd $I\sub/
+
+### REPEATMASKER for genome hard masking ###
+RepeatMasker -e ncbi -pa 6 -q -lib /PATH/arahy.Tifrunner.rpt.GZZS.repeats.fna -nocut -gff arahy.BaileyII.gnm1.chr$I\.fa
+```
 
 ## Standardize and Compare Annotations 
