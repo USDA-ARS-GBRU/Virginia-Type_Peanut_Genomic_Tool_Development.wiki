@@ -1,3 +1,5 @@
+*** General Annotation ***
+
 **Input Data:**
 - Bailey II genome
 - Bailey II short read RNASeq data 
@@ -87,4 +89,7 @@ env time -v singularity run \
         --gff3
 ```
 
+*** Annotate Repetative Content ***
 
+
+*** Standardize and Compare Annotations ***
