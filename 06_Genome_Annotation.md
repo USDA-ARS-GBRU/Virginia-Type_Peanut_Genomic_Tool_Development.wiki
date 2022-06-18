@@ -105,5 +105,3 @@ cd $I\sub/
 ### REPEATMASKER for genome hard masking ###
 RepeatMasker -e ncbi -pa 6 -q -lib /PATH/arahy.Tifrunner.rpt.GZZS.repeats.fna -nocut -gff arahy.BaileyII.gnm1.chr$I\.fa
 ```
-
-## Standardize and Compare Annotations 
