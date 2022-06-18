@@ -32,5 +32,5 @@ busco -m genome -i BaileyII_genome.fasta -o BaileyII_genome \
 ```
 #Function of this script is mainly to generate AGP file(s) to compare contig lengths between different peanut assemblies
 module load ragtag/2.1.0
-ragtag.py splitasm genome_main.fna -n 10
+ragtag.py splitasm genome_main.fna
 ```
