@@ -26,3 +26,11 @@ export AUGUSTUS_CONFIG_PATH=/evidence/busco/B2/config/
 busco -m genome -i BaileyII_genome.fasta -o BaileyII_genome \
 --offline -l /data/BUSCO/v4/lineages/fabales_odb10 --config /software/busco4/4.0.2/config/config.ini --cpu 40
 ```
+
+**Run [RagTag](https://github.com/malonge/RagTag/wiki/file-utilities) to obtain contig Information:**
+
+```
+#Function of this script is mainly to generate a AGP file to compare contig lengths between different peanut assemblies
+module load ragtag/2.1.0
+ragtag.py splitasm genome_main.fna -n 10
+```
