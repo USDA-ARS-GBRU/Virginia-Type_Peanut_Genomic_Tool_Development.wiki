@@ -19,7 +19,7 @@ pbmm2 align --alignment-threads 40 BaileyII.contigs.fasta IN.bam OUT.aligned.bam
 samtools sort -@ 40 OUT.aligned.bam -o OUT.sorted.bam
 ```
 
-**Use samtools and pbindex to index the sorted bam file:**
+**Use SAMtools and pbindex to index the sorted bam file:**
 ```
 samtools index OUT.sorted.bam
 pbindex OUT.sorted.bam   
