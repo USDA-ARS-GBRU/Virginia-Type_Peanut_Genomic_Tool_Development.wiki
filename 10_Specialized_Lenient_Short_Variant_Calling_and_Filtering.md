@@ -59,7 +59,7 @@ bowtie2 --phred33 --end-to-end --very-sensitive --rg-id $ID --rg SM:$SM --rg PL:
 
 ## Step 2 - Lenient Alignment Filtering and Mark Duplicates
 
-**Use [samtools](http://www.htslib.org/doc/samtools.html) for filtering alignments and marking duplicates (_no minimum mapping quality threshold_):**
+**Use [SAMtools](http://www.htslib.org/doc/samtools.html) for filtering alignments and marking duplicates (_no minimum mapping quality threshold_):**
 
 ```
 #SBATCH --array=1-66
