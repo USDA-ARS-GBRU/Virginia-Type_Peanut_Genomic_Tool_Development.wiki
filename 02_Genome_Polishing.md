@@ -3,7 +3,7 @@
 
 Raw genome contigs & PacBio CLR data from Bailey II cultivar
 
-**Create a [samtools](http://www.htslib.org/doc/samtools.html) and [pbmm2](https://github.com/PacificBiosciences/pbmm2) to create an index:**
+**Use [SAMtools](http://www.htslib.org/doc/samtools.html) and [pbmm2](https://github.com/PacificBiosciences/pbmm2) to create indices:**
 ```
 samtools faidx CANU_peanut.contigs.arrow.fasta
 pbmm2 index BaileyII.contigs.fasta BaileyII.contigs.fasta.mmi
@@ -14,7 +14,7 @@ pbmm2 index BaileyII.contigs.fasta BaileyII.contigs.fasta.mmi
 pbmm2 align --alignment-threads 40 BaileyII.contigs.fasta IN.bam OUT.aligned.bam
 ```
 
-**Use samtools to sort the bam file:** 
+**Use SAMtools to sort the bam file:** 
 ```
 samtools sort -@ 40 OUT.aligned.bam -o OUT.sorted.bam
 ```
@@ -60,7 +60,7 @@ bowtie2-build CANU_peanut.contigs.arrow.fasta canu_BaileyII_Arrowrd1 --threads 4
 bowtie2 -p 40 --sensitive -x canu_BaileyII_Arrowrd1 -1 /PATH/R1_001_OUT.fastq.gz -2 /PATH/R2_001_OUT.fastq.gz -S /PATH/canu_BaileyII_Arrowrd1_bowtie2_sensitive.sam
 ```
 
-**Use samtools to reformat the sam file:** 
+**Use SAMtools to reformat the sam file:** 
 ```
 samtools sort canu_BaileyII_Arrowrd1_bowtie2_sensitive.sam -o canu_BaileyII_Arrowrd1_bowtie2_sensitive_sorted.bam -O bam
 samtools index canu_BaileyII_Arrowrd1_bowtie2_sensitive_sorted.bam
