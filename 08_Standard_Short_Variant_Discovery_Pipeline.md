@@ -78,7 +78,7 @@ bowtie2 --phred33 --end-to-end --very-sensitive --rg-id $ID --rg SM:$SM --rg PL:
 
 Newly generated SAM files 
 
-**Use [Samtools](http://www.htslib.org/doc/samtools.html) to filter the SAM files:**
+**Use [SAMtools](http://www.htslib.org/doc/samtools.html) to filter the SAM files:**
 ```
 #SBATCH --array=1-66
 
